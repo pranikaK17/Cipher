@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "🔐 Cipher",
+  "name": "Cipher",
   "version": "1.0.0",
   "description": "A retro-themed fact-checking extension. Highlight any text to verify claims instantly with peer-reviewed research.",
   "permissions": ["activeTab", "storage", "contextMenus"],

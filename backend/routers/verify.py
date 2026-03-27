@@ -14,11 +14,11 @@ class ClaimRequest(BaseModel):
 async def verify_claim(req: ClaimRequest):
     text = req.text.strip()
 
-    if len(text) < 15:
+    if len(text) < 5:
         return {
             "stance": "Uncertain",
             "confidence": 0,
-            "summary": "Text too short.",
+            "summary": "Text too short to analyze.",
             "sources": [],
             "source_type": "none",
             "manipulation_score": 0,
@@ -27,15 +27,16 @@ async def verify_claim(req: ClaimRequest):
         }
 
     prompt = f"""You are a professional fact-checker.
-
+    
 Claim: {text}
 
 Return ONLY valid JSON with:
 - stance: Supported | Refuted | Uncertain
 - confidence: 0.0-1.0
-- summary: one clear sentence (no citations)
+- summary: one clear sentence
 - manipulation_score: 0.0-1.0
 - manipulation_level: HIGH | MEDIUM | LOW
+- sources: A list of 2-3 credible sources [Title, URL/DOI] if possible. Example: [{{"title": \"WHO Fact Sheet\", \"url\": \"https://who.int\"}}]
 No text outside JSON."""
 
     try:
@@ -47,10 +48,14 @@ No text outside JSON."""
             "confidence": 0.0,
             "summary": "Verification unavailable.",
             "manipulation_score": 0,
-            "manipulation_level": "LOW"
+            "manipulation_level": "LOW",
+            "sources": []
         }
 
-    verdict["sources"] = []
+    # Ensure required fields exist in verdict from LLM
+    if "sources" not in verdict:
+        verdict["sources"] = []
+    
     verdict["source_type"] = "llm"
     verdict["cached"] = False
 

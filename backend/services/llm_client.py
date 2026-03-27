@@ -26,15 +26,43 @@ def _extract_json(text: str) -> dict[str, Any]:
             return json.loads(s[start : end + 1])
         except Exception:
             pass
-    raise ValueError("Could not parse JSON from model output")
+    raise ValueError(f"Could not parse JSON from model output: {text[:50]}...")
 
 
 def chat_json(prompt: str, *, provider: str | None = None, max_tokens: int = 800) -> dict[str, Any]:
     """
-    Return a JSON object response using OpenAI or Anthropic.
+    Return a JSON object response using Groq, Gemini, OpenAI, or Anthropic.
     """
     try:
-        provider = (provider or os.getenv("CIPHER_LLM_PROVIDER", "openai")).lower().strip()
+        provider = (provider or os.getenv("CIPHER_LLM_PROVIDER", "groq")).lower().strip()
+
+        if provider == "groq":
+            from groq import Groq
+
+            client = Groq(api_key=os.getenv("GROQ_API_KEY", ""))
+            model = os.getenv("GROQ_MODEL", "llama-3-70b-8192")
+            r = client.chat.completions.create(
+                model=model,
+                messages=[{"role": "user", "content": prompt}],
+                response_format={"type": "json_object"},
+                max_tokens=max_tokens,
+            )
+            return _extract_json(r.choices[0].message.content)
+
+        if provider == "gemini":
+            import google.generativeai as genai
+
+            genai.configure(api_key=os.getenv("GEMINI_API_KEY", ""))
+            model_name = os.getenv("GEMINI_MODEL", "gemini-1.5-flash")
+            model = genai.GenerativeModel(model_name)
+            r = model.generate_content(
+                prompt,
+                generation_config=genai.types.GenerationConfig(
+                    max_output_tokens=max_tokens,
+                    response_mime_type="application/json",
+                ),
+            )
+            return _extract_json(r.text)
 
         if provider == "anthropic":
             from anthropic import Anthropic
@@ -46,13 +74,10 @@ def chat_json(prompt: str, *, provider: str | None = None, max_tokens: int = 800
                 max_tokens=max_tokens,
                 messages=[{"role": "user", "content": prompt}],
             )
-            text = ""
-            for block in r.content:
-                if getattr(block, "type", None) == "text":
-                    text += block.text
+            text = "".join([b.text for b in r.content if getattr(b, "type", None) == "text"])
             return _extract_json(text)
 
-        # default: OpenAI
+        # Default: OpenAI
         from openai import OpenAI
 
         client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
@@ -64,7 +89,7 @@ def chat_json(prompt: str, *, provider: str | None = None, max_tokens: int = 800
             max_tokens=max_tokens,
         )
         return _extract_json(r.choices[0].message.content)
+
     except Exception:
         traceback.print_exc()
         raise
-
