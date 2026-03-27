@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "🔐 Cipher",
+  "version": "1.0.0",
+  "description": "A retro-themed fact-checking extension. Highlight any text to verify claims instantly with peer-reviewed research.",
+  "permissions": ["activeTab", "storage", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X",
+        "mac": "Command+Shift+X"
+      },
+      "description": "Open Cipher fact-checker"
+    }
+  }
+}

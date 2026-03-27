@@ -19,4 +19,4 @@ jobs:
         working-directory: backend
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-        run: railway up --service vcr-backend
+        run: railway up --service cipher-backend

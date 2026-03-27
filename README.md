@@ -1,30 +1,29 @@
-# 🛡️ Viral Claim Radar (VCR) — Monorepo
+# Cipher — Monorepo
 
 > **"Antivirus for information."**
-> Highlight any text on any website — or capture any image/screenshot — and get an AI-powered verdict in under 10 seconds, backed by 200M+ peer-reviewed papers and real-time web data.
+> Highlight any text on any website — or capture any image/screenshot — and get an AI-powered verdict in under 10 seconds.
 
 ---
 
-## What Makes VCR Different (Your USP)
+## What Makes Cipher Different (Your USP)
 
-| Everyone Else | VCR |
+| Everyone Else | Cipher |
 |---|---|
-| GPT-4o + scraped news | **Grok-4 + real-time X/Twitter data** |
-| Static fact-check databases | **Consensus API → 200M peer-reviewed papers** |
+| Single-model checkers | **Configurable LLM provider: OpenAI or Anthropic** |
+| No caching | **Qdrant semantic cache** — same claim, different wording = instant |
 | Only works on selected text | **Text selection + full-page OCR + image capture** |
 | Slow re-verification | **Qdrant semantic cache** — same claim, different wording = instant |
-| Single pipeline | **Smart routing**: scientific claims → academia, general claims → live web |
 | Number, no story | **Manipulation meter** scores emotional language, not just factual accuracy |
 
 **Core USP in one sentence:**  
-> VCR is the only browser extension that routes claims to the *right* evidence source automatically — peer-reviewed science for health claims, real-time social data for news — while caching results semantically so the second check is always instant.
+> Cipher is a browser extension that fact-checks highlighted text or captured images, and caches results semantically so repeat checks are instant.
 
 ---
 
 ## Repository Structure
 
 ```
-viral-claim-radar/             ← monorepo root
+cipher/                        ← monorepo root
 ├── backend/                   ← Python FastAPI (deploys to Railway)
 │   ├── main.py                ← /verify, /stats, /tone, /ocr endpoints
 │   ├── routers/
@@ -32,10 +31,8 @@ viral-claim-radar/             ← monorepo root
 │   │   ├── ocr.py             ← NEW: image/screenshot OCR endpoint
 │   │   └── tone.py            ← manipulation / tone analysis
 │   ├── services/
-│   │   ├── grok_client.py     ← Grok-4 primary LLM client
-│   │   ├── consensus_client.py← Consensus API (200M papers)
 │   │   ├── cache.py           ← Qdrant semantic cache
-│   │   ├── classifier.py      ← scientific vs general claim router
+│   │   ├── llm_client.py      ← OpenAI / Anthropic JSON client
 │   │   └── ocr_service.py     ← NEW: Tesseract + vision OCR pipeline
 │   ├── setup_qdrant.py        ← one-time Qdrant collection creation
 │   ├── requirements.txt
@@ -101,12 +98,7 @@ User Action (3 entry points)
                 ├── /ocr  →  OCR Service (Tesseract / GPT-4o Vision)
                 │             └── extracted text  ──────────────────┐
                 │                                                    │
-                ├── Claim Classifier                                 │
-                │       ├── "scientific"  →  Consensus API ◄────────┘
-                │       │                    (200M papers, DOI + citations)
-                │       └── "general"    →  Grok-4 live web/X search
-                │
-                ├── Grok-4  →  Verdict JSON (stance, confidence, manipulation)
+                ├── LLM (OpenAI or Anthropic) → Verdict JSON (stance, confidence, manipulation)
                 │
                 ├── Qdrant Semantic Cache  ←→  check before, store after
                 │
@@ -119,18 +111,17 @@ User Action (3 entry points)
 
 ### ✅ Core (Shipped)
 - Text highlight → fact-check badge (✅ / ❌ / ⚠️)
-- Evidence card with sources (DOI links + citation counts for academic)
-- Scientific vs general claim routing
+- Evidence card with a one-sentence summary + confidence
 - Manipulation meter (emotional language score)
 - Qdrant semantic cache (same claim, different wording = ⚡ cached)
-- Grok-4 primary + GPT-4o fallback
+- OpenAI / Anthropic fact-checking (configurable)
 - `/stats` endpoint
 - `/tone` endpoint (manipulation analysis only)
 - Auto-deploy via GitHub Actions → Railway
 
 ### 🆕 OCR Feature (New)
 - **Keyboard shortcut** `Ctrl+Shift+O` / `Cmd+Shift+O` → captures visible page as screenshot → OCR → fact-checks all claims found
-- **Right-click any image** → "VCR: Fact-check this image" → sends image to `/ocr` → extracts text → runs full verify pipeline
+- **Right-click any image** → "Cipher: Fact-check this image" → sends image to `/ocr` → extracts text → runs full verify pipeline
 - **Toolbar button** with camera icon → lets user drag-select a region of the screen to capture
 - Backend `/ocr` endpoint accepts base64 PNG/JPEG → runs Tesseract (fast) with GPT-4o Vision fallback (handles blurry/styled text)
 - Results overlay appears as a card on the page (same Evidence Card UI)
@@ -193,13 +184,14 @@ Response: { "manipulation_score": 0.94, "manipulation_level": "HIGH", "flags": [
 
 ```bash
 # backend/.env  (never commit this)
-GROK_API_KEY=xai-...
-CONSENSUS_API_KEY=...
-OPENAI_API_KEY=sk-...       # fallback LLM + embeddings + vision OCR
-TAVILY_API_KEY=tvly-...     # fallback web search
+OPENAI_API_KEY=sk-...
+ANTHROPIC_API_KEY=...
+CIPHER_LLM_PROVIDER=openai   # openai | anthropic
+OPENAI_MODEL=gpt-4o-mini
+ANTHROPIC_MODEL=claude-3-5-sonnet-latest
 QDRANT_URL=https://...
 QDRANT_API_KEY=...
-QDRANT_COLLECTION=vcr_claims
+QDRANT_COLLECTION=cipher_claims
 ```
 
 ---
@@ -217,7 +209,7 @@ python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env      # fill in your API keys
 python setup_qdrant.py    # create Qdrant collection once
-uvicorn main:app --reload # runs at localhost:8000
+python3 -m uvicorn backend.main:app --reload # runs at localhost:8000
 
 # 3. Extension
 # chrome://extensions → Enable Developer Mode → Load Unpacked → select /extension
@@ -236,10 +228,7 @@ npm run dev               # runs at localhost:3000
 | Layer | Technology |
 |---|---|
 | Backend | Python 3.12 + FastAPI |
-| Primary LLM | Grok-4 (xAI) — real-time X/Twitter |
-| Fallback LLM | GPT-4o (OpenAI) |
-| Scientific evidence | Consensus API (200M+ papers) |
-| Web search fallback | Tavily Search API |
+| LLM provider | OpenAI or Anthropic |
 | Vector cache | Qdrant Cloud |
 | Embeddings | OpenAI text-embedding-3-small |
 | OCR (fast) | Tesseract via pytesseract |

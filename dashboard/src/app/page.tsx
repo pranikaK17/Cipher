@@ -1,7 +1,7 @@
 "use client";
 
 // dashboard/src/app/page.tsx
-// Displays live claim verification stats from the VCR backend.
+// Displays live claim verification stats from the Cipher backend.
 // Calls GET /stats every 30s for live count.
 
 import { useEffect, useState } from "react";
@@ -37,7 +37,7 @@ export default function Dashboard() {
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100 p-8">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-2xl font-bold mb-2">🛡️ Viral Claim Radar — Dashboard</h1>
+        <h1 className="text-2xl font-bold mb-2">Cipher — Dashboard</h1>
         <p className="text-slate-400 mb-8 text-sm">Live backend stats · refreshes every 30s</p>
 
         {error && (

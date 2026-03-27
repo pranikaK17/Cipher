@@ -1,0 +1,86 @@
+/* ============================================
+   CIPHER — RETRO FACT-CHECKING EXTENSION
+   Content script CSS
+   ============================================ */
+
+/* Retro badge animations */
+.cipher-badge {
+  animation: cipher-badge-appear 0.3s ease-out;
+}
+
+@keyframes cipher-badge-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Retro card animations */
+.cipher-card {
+  animation: cipher-card-appear 0.4s ease-out;
+}
+
+@keyframes cipher-card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Retro scrollbar */
+.cipher-card::-webkit-scrollbar {
+  width: 12px;
+  background: #c0c0c0;
+}
+
+.cipher-card::-webkit-scrollbar-track {
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+}
+
+.cipher-card::-webkit-scrollbar-thumb {
+  background: #808080;
+  border: 2px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+}
+
+.cipher-card::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+/* Badge hover state */
+.cipher-badge:active {
+  filter: brightness(0.9);
+}
+
+/* Ensure extension elements appear above page content */
+.cipher-badge,
+.cipher-card {
+  font-family: 'MS Sans Serif', 'Arial', sans-serif;
+}
+
+/* Link styling inside card */
+.cipher-link {
+  color: #0080ff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cipher-link:hover {
+  color: #ff0000;
+  text-decoration: underline;
+}
+
+/* Selection marker (invisible, just for positioning) */
+.cipher-selection-marker {
+  display: none;
+}
