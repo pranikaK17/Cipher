@@ -189,6 +189,23 @@
     font-size: 14px !important;
     line-height: 1.6 !important;
     margin-bottom: 24px !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--c-border) transparent !important;
+}
+
+.cipher-summary-box::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.cipher-summary-box::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.cipher-summary-box::-webkit-scrollbar-thumb {
+    background-color: var(--c-border) !important;
+    border-radius: 10px !important;
 }
 
 .cipher-meter-track {
