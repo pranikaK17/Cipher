@@ -1,0 +1,21 @@
+name: cipher
+region: nyc
+services:
+  - name: cipher-backend
+    github:
+      repo: pranikaK17/Cipher
+      branch: main
+      deploy_on_push: true
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    http_port: 8080
+    source_dir: /
+    build_command: pip install -r requirements.txt
+    run_command: gunicorn -w 4 -k uvicorn.workers.UvicornWorker backend.main:app --bind 0.0.0.0:$PORT
+    envs:
+      - key: CIPHER_LLM_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash
