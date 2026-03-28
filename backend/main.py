@@ -1,3 +1,4 @@
+print("[BOOT] Starting Cipher API initialization...")
 import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,6 +9,7 @@ from routers.verify import router as verify_router
 # Load env from the same directory as this file
 env_path = os.path.join(os.path.dirname(__file__), ".env")
 load_dotenv(dotenv_path=env_path)
+print(f"[BOOT] Loaded env from {env_path}")
 
 app = FastAPI(title="Viral Claim Radar API", version="3.0")
 
@@ -25,7 +27,9 @@ async def add_pna_header(request, call_next):
     return response
 
 # ── Routers ──────────────────────────────────────────────────
+print("[BOOT] Including routers...")
 app.include_router(verify_router)   # POST /verify
+print("[BOOT] Cipher API is ready to accept connections.")
 
 
 @app.get("/")
