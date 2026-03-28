@@ -1,7 +1,7 @@
 # routers/verify.py
 from fastapi import APIRouter
 from pydantic import BaseModel
-from services.llm_client import chat_json
+from backend.services.llm_client import chat_json
 
 router = APIRouter()
 

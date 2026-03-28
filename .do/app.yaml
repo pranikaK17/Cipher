@@ -9,9 +9,9 @@ services:
     instance_count: 1
     instance_size_slug: basic-xxs
     http_port: 8080
-    source_dir: backend
+    source_dir: /
     build_command: pip install -r requirements.txt
-    run_command: uvicorn main:app --host 0.0.0.0 --port ${PORT:-8080}
+    run_command: PYTHONPATH=. uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8080}
     envs:
       - key: CIPHER_LLM_PROVIDER
         value: groq
