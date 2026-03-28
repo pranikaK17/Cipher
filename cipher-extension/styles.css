@@ -149,8 +149,23 @@
     padding: 24px !important;
     overflow-y: auto !important;
     flex: 1 !important;
+    /* Firefox */
     scrollbar-width: thin !important;
     scrollbar-color: var(--c-border) transparent !important;
+}
+
+/* Chrome, Edge, and Safari */
+.cipher-card-content::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.cipher-card-content::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.cipher-card-content::-webkit-scrollbar-thumb {
+    background-color: var(--c-border) !important;
+    border-radius: 10px !important;
 }
 
 .cipher-verdict-box {
