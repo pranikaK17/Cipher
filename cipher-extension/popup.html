@@ -49,11 +49,16 @@
         body {
             /* FIXED WIDTH FOR DESKTOP POPUP */
             width: 380px;
+            /* SCROLLABLE FOR LONG SUMMARIES */
+            max-height: 580px;
+            overflow-y: auto;
             background: var(--c-bg);
             color: var(--c-primary-text);
             padding: 24px;
             transition: background 0.3s, color 0.3s;
             overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: var(--c-border) transparent;
         }
 
         /* MOBILE TOUCH DETECTION ONLY */
