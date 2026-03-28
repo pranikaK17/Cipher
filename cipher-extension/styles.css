@@ -88,10 +88,13 @@
 
 .cipher-card {
     width: 400px !important;
+    max-height: 500px !important;
     background: var(--c-bg) !important;
     border: var(--c-border-w) solid var(--c-border) !important;
     border-radius: 0px !important;
     box-shadow: 8px 8px 0px rgba(0,0,0,0.2) !important;
+    display: flex !important;
+    flex-direction: column !important;
     overflow: hidden !important;
     z-index: 10000000 !important;
 }
@@ -144,6 +147,10 @@
 
 .cipher-card-content {
     padding: 24px !important;
+    overflow-y: auto !important;
+    flex: 1 !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--c-border) transparent !important;
 }
 
 .cipher-verdict-box {
