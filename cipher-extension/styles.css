@@ -147,8 +147,9 @@
 
 .cipher-card-content {
     padding: 24px !important;
-    overflow-y: auto !important;
+    overflow-y: scroll !important;
     flex: 1 !important;
+    min-height: 0 !important;
     /* Firefox */
     scrollbar-width: thin !important;
     scrollbar-color: var(--c-border) transparent !important;
@@ -189,8 +190,9 @@
     font-size: 14px !important;
     line-height: 1.6 !important;
     margin-bottom: 24px !important;
-    max-height: 300px !important;
-    overflow-y: auto !important;
+    max-height: 250px !important;
+    overflow-y: scroll !important;
+    min-height: 0 !important;
     scrollbar-width: thin !important;
     scrollbar-color: var(--c-border) transparent !important;
 }
