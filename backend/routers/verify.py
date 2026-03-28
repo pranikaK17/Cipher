@@ -43,7 +43,8 @@ No text outside JSON."""
 
     try:
         verdict = chat_json(prompt, max_tokens=1500)
-    except Exception:
+    except Exception as e:
+        print(f"[Verify] LLM Error: {e}")
         verdict = {
             "stance": "Uncertain",
             "confidence": 0.0,

@@ -5,7 +5,7 @@ if (typeof browser !== 'undefined' && typeof chrome === 'undefined') {
   chrome.runtime = chrome.runtime || browser.runtime;
 }
 
-const BACKEND = 'http://127.0.0.1:8000';
+const BACKEND = 'http://localhost:8000';
 let currentTheme = 'light';
 
 const STANCE_MAP = {
@@ -189,7 +189,7 @@ document.addEventListener('mouseup', async () => {
     });
   } catch (err) {
     console.error('[Cipher] Error:', err);
-    badge.innerHTML = '<span>⚠️</span> <span>Check Failed</span>';
-    setTimeout(() => { if (badge.parentNode) badge.remove(); }, 5000);
+    badge.innerHTML = `<span>⚠️</span> <span>${err.message || 'Check Failed'}</span>`;
+    setTimeout(() => { if (badge.parentNode) badge.remove(); }, 8000);
   }
 });

@@ -51,6 +51,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
                 sendResponse({ success: false, error: err.message });
             });
 
-        return true; // Keep message channel open for async response
+        return true; 
     }
 });
