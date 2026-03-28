@@ -27,9 +27,9 @@ async def verify_claim(req: ClaimRequest):
         }
 
     prompt = f"""You are a professional fact-checker. Follow these strict guidelines:
-1. Provide a SUPER DETAILED 'summary' (2-4 sentences) that explains the context and specific evidence found.
-2. Provide 'sources' that are working, direct URLs to high-quality evidence (official reports, peer-reviewed journals, or reputable news like AP, Reuters, NASA, WHO).
-3. If 'Refuted', state the exact counter-evidence. If 'Supported', state the primary source that confirms it.
+1. Provide a detailed summary (2-4 sentences) with context and specific evidence.
+2. Provide sources as working URLs to high-quality evidence (official reports, peer-reviewed journals, or reputable news).
+3. If 'Refuted', include specific counter-evidence. If 'Supported', include primary confirming evidence.
 
 Claim: {text}
 
@@ -39,7 +39,7 @@ Return ONLY valid JSON with:
 - summary: Detailed explanation with evidence (2-4 sentences).
 - manipulation_score: 0.0-1.0
 - manipulation_level: HIGH | MEDIUM | LOW
-- sources: List of 2-3 working URLs. Example: [{{"title": "Space.com - Moon Composition", "url": "https://www.space.com/moon-composition.html"}}]
+- sources: List of 2-3 objects with title and url.
 No text outside JSON."""
 
     try:
@@ -56,9 +56,19 @@ No text outside JSON."""
         }
 
     # Ensure required fields exist in verdict from LLM
-    if "sources" not in verdict:
+    if "sources" not in verdict or not isinstance(verdict.get("sources"), list):
         verdict["sources"] = []
-    
+    if "stance" not in verdict:
+        verdict["stance"] = "Uncertain"
+    if "confidence" not in verdict:
+        verdict["confidence"] = 0.0
+    if "summary" not in verdict:
+        verdict["summary"] = "Verification unavailable."
+    if "manipulation_score" not in verdict:
+        verdict["manipulation_score"] = 0.0
+    if "manipulation_level" not in verdict:
+        verdict["manipulation_level"] = "LOW"
+
     verdict["source_type"] = "llm"
     verdict["cached"] = False
 
