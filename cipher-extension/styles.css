@@ -1,241 +1,199 @@
 /* ============================================
-   CIPHER — FACT-CHECKING UI
-助力   Aesthetic: Pastel, Chunky Borders, Playful
+   CIPHER — FACT-CHECKING INTERFACE
    ============================================ */
 
+/* --- SHARED TOKENS --- */
 :root {
-  --cipher-border: #333333;
-  --cipher-shadow: #333333;
-  --cipher-bg-cream: #FFF9E5;
-  --cipher-bg-lavender: #D4D6F9;
-  --cipher-bg-mint: #D1EFE4;
-  --cipher-bg-peach: #FFD7BE;
-  --cipher-bg-white: #FFFFFF;
-  
-  --cipher-radius-lg: 16px;
-  --cipher-radius-md: 12px;
-  --cipher-radius-sm: 8px;
+    --c-font: 'Inter', -apple-system, sans-serif;
+    --c-border-w: 3px;
+    --c-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
 }
 
-/* Base Font & Reset */
-.cipher-element {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  box-sizing: border-box;
-  color: #333;
+/* --- LIGHT THEME --- */
+.cipher-theme-light {
+    --c-bg: #FCFAF5;
+    --c-surface: #E8F5EE;
+    --c-accent: #10B981;
+    --c-primary-text: #000000;
+    --c-border: #1A2420;
+    --c-success: #10B981;
+    --c-error: #ABC4B8;
+    --c-warning: #E8F5EE;
+    --c-status-text: #000000;
+}
+
+/* --- DARK THEME --- */
+.cipher-theme-dark {
+    --c-bg: #0D1110;
+    --c-surface: #1B221F;
+    --c-accent: #10FDAC;
+    --c-primary-text: #FFFFFF;
+    --c-border: #10FDAC;
+    --c-success: #10FDAC;
+    --c-error: #13DE9B;
+    --c-warning: #00D09B;
+    --c-status-text: #000000;
 }
 
 /* ============================================
-   BADGE STYLING (The Trigger)
+   BASE ELEMENT RESET
    ============================================ */
+
+.cipher-element {
+    font-family: var(--c-font) !important;
+    color: var(--c-primary-text) !important;
+    border-radius: 0px !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* ============================================
+   BADGE
+   ============================================ */
+
 .cipher-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border: 2px solid var(--cipher-border);
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  z-index: 10000;
-  box-shadow: 3px 3px 0px var(--cipher-shadow);
-  transition: transform 0.1s, box-shadow 0.1s;
-  user-select: none;
-  animation: cipher-pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 10px 18px !important;
+    border-radius: 0px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    border: var(--c-border-w) solid var(--c-border) !important;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.1) !important;
+    cursor: pointer !important;
+    transition: all 0.1s ease !important;
+    background: var(--c-bg) !important;
+    text-transform: uppercase !important;
 }
 
 .cipher-badge:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px var(--cipher-shadow);
+    transform: translate(-1px, -1px) !important;
+    box-shadow: 6px 6px 0px rgba(0,0,0,0.2) !important;
 }
 
-.cipher-badge:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px var(--cipher-shadow);
+@media (pointer: coarse) {
+    .cipher-badge {
+        padding: 14px 22px !important;
+        font-size: 15px !important;
+    }
 }
 
-@keyframes cipher-pop-in {
-  0% { transform: scale(0.5); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-/* Badge Stance Variants */
-.cipher-badge-supported { background-color: var(--cipher-bg-mint); }
-.cipher-badge-refuted { background-color: var(--cipher-bg-peach); }
-.cipher-badge-uncertain { background-color: var(--cipher-bg-lavender); }
+.cipher-badge-supported { background: var(--c-success) !important; color: var(--c-status-text) !important; }
+.cipher-badge-refuted { background: var(--c-error) !important; color: var(--c-status-text) !important; }
+.cipher-badge-uncertain { background: var(--c-warning) !important; color: var(--c-status-text) !important; }
 
 /* ============================================
-   EVIDENCE CARD STYLING (The Window)
+   EVIDENCE CARD
    ============================================ */
+
 .cipher-card {
-  width: 380px;
-  background-color: var(--cipher-bg-white);
-  border: 3px solid var(--cipher-border);
-  border-radius: var(--cipher-radius-lg);
-  box-shadow: 6px 6px 0px var(--cipher-shadow);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  z-index: 10001;
-  animation: cipher-slide-up 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 400px !important;
+    background: var(--c-bg) !important;
+    border: var(--c-border-w) solid var(--c-border) !important;
+    border-radius: 0px !important;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.2) !important;
+    overflow: hidden !important;
+    z-index: 10000000 !important;
 }
 
-@keyframes cipher-slide-up {
-  from { transform: translateY(30px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+@media (pointer: coarse) {
+    .cipher-card {
+        width: calc(100vw - 40px) !important;
+        max-width: 100% !important;
+        box-shadow: 6px 6px 0px rgba(0,0,0,0.2) !important;
+    }
 }
 
-/* Title Bar (Lavender Header) */
 .cipher-card-header {
-  background-color: var(--cipher-bg-lavender);
-  border-bottom: 3px solid var(--cipher-border);
-  padding: 10px 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: grab;
+    background: var(--c-surface) !important;
+    padding: 16px 20px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-bottom: var(--c-border-w) solid var(--c-border) !important;
+    cursor: grab !important;
 }
-
-.cipher-card-header:active { cursor: grabbing; }
-
-.cipher-controls {
-  display: flex;
-  gap: 6px;
-}
-
-.cipher-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 1.5px solid var(--cipher-border);
-}
-
-.cipher-dot-red { background-color: #FF8A8A; }
-.cipher-dot-yellow { background-color: #FFD58A; }
-.cipher-dot-green { background-color: #92E3A9; }
 
 .cipher-card-title {
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: -0.02em;
+    font-weight: 900 !important;
+    font-size: 16px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    color: var(--c-primary-text) !important;
 }
 
-.cipher-close-btn {
-  background: none;
-  border: none;
-  font-size: 18px;
-  font-weight: 900;
-  cursor: pointer;
-  padding: 0;
-  line-height: 1;
-  transition: transform 0.2s;
+.cipher-control-btn {
+    background: var(--c-bg) !important;
+    border: 2px solid var(--c-border) !important;
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 0px !important;
+    cursor: pointer !important;
+    font-size: 16px !important;
+    color: var(--c-primary-text) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 
-.cipher-close-btn:hover { transform: scale(1.2); color: #FF4A4A; }
+.cipher-header-controls {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+}
 
-/* Content Sections */
 .cipher-card-content {
-  padding: 20px;
-  background-color: var(--cipher-bg-cream);
-  max-height: 400px;
-  overflow-y: auto;
+    padding: 24px !important;
 }
 
 .cipher-verdict-box {
-  padding: 12px;
-  border: 2px solid var(--cipher-border);
-  border-radius: var(--cipher-radius-md);
-  text-align: center;
-  font-weight: 800;
-  font-size: 18px;
-  margin-bottom: 16px;
-  box-shadow: 3px 3px 0px var(--cipher-shadow);
+    margin-bottom: 24px !important;
+    padding: 12px 18px !important;
+    border-radius: 0px !important;
+    border: var(--c-border-w) solid var(--c-border) !important;
+    font-weight: 900 !important;
+    font-size: 14px !important;
+    text-align: center !important;
+    background: var(--c-surface) !important;
+    color: var(--c-primary-text) !important;
+    text-transform: uppercase !important;
 }
 
 .cipher-summary-box {
-  background-color: var(--cipher-bg-white);
-  border: 2px solid var(--cipher-border);
-  border-radius: var(--cipher-radius-md);
-  padding: 14px;
-  font-size: 14px;
-  line-height: 1.5;
-  margin-bottom: 16px;
-}
-
-/* Manipulation Meter */
-.cipher-meter-container {
-  margin-bottom: 20px;
-}
-
-.cipher-meter-label {
-  display: flex;
-  justify-content: space-between;
-  font-weight: 700;
-  font-size: 12px;
-  margin-bottom: 6px;
+    background: var(--c-surface) !important;
+    border: 2px solid var(--c-border) !important;
+    border-radius: 0px !important;
+    padding: 20px !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 24px !important;
 }
 
 .cipher-meter-track {
-  height: 14px;
-  background-color: var(--cipher-bg-white);
-  border: 2px solid var(--cipher-border);
-  border-radius: 10px;
-  overflow: hidden;
+    height: 12px !important;
+    background: var(--c-bg) !important;
+    border: 2px solid var(--c-border) !important;
+    border-radius: 0px !important;
+    overflow: hidden !important;
 }
 
 .cipher-meter-fill {
-  height: 100%;
-  border-right: 2px solid var(--cipher-border);
-  transition: width 1s ease-out;
-}
-
-/* Sources Area */
-.cipher-sources-header {
-  font-weight: 800;
-  font-size: 12px;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.cipher-sources-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+    height: 100% !important;
+    background: var(--c-accent) !important;
 }
 
 .cipher-source-card {
-  padding: 10px;
-  background-color: var(--cipher-bg-white);
-  border: 2px solid var(--cipher-border);
-  border-radius: var(--cipher-radius-sm);
-  font-size: 13px;
-  transition: transform 0.2s;
-}
-
-.cipher-source-card:hover {
-  transform: translateX(4px);
+    background: var(--c-surface) !important;
+    border: 1px solid var(--c-border) !important;
+    border-radius: 0px !important;
+    padding: 16px !important;
+    margin-bottom: 12px !important;
 }
 
 .cipher-link {
-  color: #5D5FEF;
-  text-decoration: none;
-  font-weight: 700;
-  display: inline-block;
-  margin-top: 4px;
-}
-
-.cipher-link:hover { text-decoration: underline; }
-
-/* Scrollbar overhaul */
-.cipher-card-content::-webkit-scrollbar {
-  width: 8px;
-}
-.cipher-card-content::-webkit-scrollbar-track {
-  background: var(--cipher-bg-cream);
-}
-.cipher-card-content::-webkit-scrollbar-thumb {
-  background: var(--cipher-border);
-  border-radius: 4px;
+    color: var(--c-primary-text) !important;
+    text-decoration: underline !important;
+    font-weight: 800 !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
 }

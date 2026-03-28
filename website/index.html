@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher — Real-Time Fact Checker</title>
+    <meta name="description" content="Cipher is a browser extension that fact-checks any highlighted text instantly using AI-powered analysis with verified evidence sources.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">C</span>
+                <span class="logo-text">CIPHER</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Theme">🌙</button>
+                <a href="#download" class="nav-btn">Get Extension</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">🔍 AI-Powered Fact Checking</div>
+            <h1 class="hero-title">
+                Verify Claims<br>
+                <span class="hero-highlight">Instantly.</span>
+            </h1>
+            <p class="hero-sub">
+                Cipher is a browser extension that fact-checks any highlighted text on any website. 
+                Get instant verdicts, evidence sources, and emotional bias scores — all in one click.
+            </p>
+            <div class="hero-actions">
+                <a href="#download" class="btn btn-primary">Download Cipher</a>
+                <a href="about.html" class="btn btn-secondary">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-sub">Three simple steps to verified information</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✏️</div>
+                    <h3>Highlight Text</h3>
+                    <p>Select any claim or statement on any webpage you're browsing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Analysis</h3>
+                    <p>Cipher sends the text to our AI backend for real-time fact-checking analysis.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Get Results</h3>
+                    <p>See the verdict — Supported, Refuted, or Uncertain — with evidence sources and bias detection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="download" id="download">
+        <div class="container">
+            <h2 class="section-title">Get Cipher</h2>
+            <p class="section-sub">Now supporting all major desktop browsers</p>
+            <div class="download-grid">
+                <!-- CHROME -->
+                <div class="download-card">
+                    <div class="download-icon">🌐</div>
+                    <h3>Google Chrome</h3>
+                    <p>Manifest V3 compatible for the flagship experience.</p>
+                    <div class="download-steps">
+                        <div class="step"><span>1</span> Download the extension files</div>
+                        <div class="step"><span>2</span> Visit <code>chrome://extensions</code></div>
+                        <div class="step"><span>3</span> Enable <strong>Developer Mode</strong></div>
+                        <div class="step"><span>4</span> Click <strong>Load Unpacked</strong></div>
+                    </div>
+                    <a href="cipher-extension.zip" class="btn btn-primary" download>Download for Chrome</a>
+                </div>
+                <!-- EDGE -->
+                <div class="download-card">
+                    <div class="download-icon">🌊</div>
+                    <h3>Microsoft Edge</h3>
+                    <p>Full support for Edge using our Chromium framework.</p>
+                    <div class="download-steps">
+                        <div class="step"><span>1</span> Download the extension files</div>
+                        <div class="step"><span>2</span> Visit <code>edge://extensions</code></div>
+                        <div class="step"><span>3</span> Enable <strong>Developer Mode</strong></div>
+                        <div class="step"><span>4</span> Click <strong>Load Unpacked</strong></div>
+                    </div>
+                    <a href="cipher-extension.zip" class="btn btn-primary" download>Download for Edge</a>
+                </div>
+                <!-- FIREFOX -->
+                <div class="download-card">
+                    <div class="download-icon">🦊</div>
+                    <h3>Mozilla Firefox</h3>
+                    <p>Cross-browser support with our Gecko-compatible logic.</p>
+                    <div class="download-steps">
+                        <div class="step"><span>1</span> Download the extension files</div>
+                        <div class="step"><span>2</span> Visit <code>about:debugging</code></div>
+                        <div class="step"><span>3</span> Click <strong>This Firefox</strong></div>
+                        <div class="step"><span>4</span> Click <strong>Load Temporary Add-on</strong></div>
+                    </div>
+                    <a href="cipher-extension.zip" class="btn btn-primary" download>Download for Firefox</a>
+                </div>
+            </div>
+            <div class="download-note">
+                <p>💡 Built on the WebExtensions API for seamless cross-browser performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon small">C</span>
+                <span class="logo-text">CIPHER</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="#download">Download</a>
+            </div>
+            <p class="footer-copy">Built for truth. Powered by AI.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Initialize Theme from LocalStorage or System Preference
+        const savedTheme = localStorage.getItem('cipher_website_theme');
+        if (savedTheme) {
+            body.className = savedTheme;
+            updateToggleIcon(savedTheme);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            body.className = 'dark-theme';
+            updateToggleIcon('dark-theme');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.className;
+            const newTheme = currentTheme === 'light-theme' ? 'dark-theme' : 'light-theme';
+            
+            body.className = newTheme;
+            localStorage.setItem('cipher_website_theme', newTheme);
+            updateToggleIcon(newTheme);
+        });
+
+        function updateToggleIcon(theme) {
+            themeToggle.textContent = theme === 'light-theme' ? '🌙' : '☀️';
+        }
+    </script>
+</body>
+</html>

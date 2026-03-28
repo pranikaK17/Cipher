@@ -40,7 +40,7 @@ def chat_json(prompt: str, *, provider: str | None = None, max_tokens: int = 800
             from groq import Groq
 
             client = Groq(api_key=os.getenv("GROQ_API_KEY", ""))
-            model = os.getenv("GROQ_MODEL", "llama-3-70b-8192")
+            model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
             r = client.chat.completions.create(
                 model=model,
                 messages=[{"role": "user", "content": prompt}],

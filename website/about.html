@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Cipher Fact Checker</title>
+    <meta name="description" content="Learn about Cipher's AI models, architecture, and how it delivers real-time fact-checking powered by Groq and Google Gemini.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">C</span>
+                <span class="logo-text">CIPHER</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link active">About</a>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Theme">🌙</button>
+                <a href="index.html#download" class="nav-btn">Get Extension</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ABOUT HERO -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="hero-badge">📖 Under the Hood</div>
+            <h1 class="hero-title">About Cipher</h1>
+            <p class="hero-sub">
+                Cipher is a lightweight browser extension that brings real-time, AI-powered 
+                fact-checking directly into your browsing experience — no logins, no accounts, no friction.
+            </p>
+        </div>
+    </section>
+
+    <!-- WHAT IS CIPHER -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">What is Cipher?</h2>
+            <div class="about-card-wide">
+                <p>
+                    Cipher is a browser extension designed to combat misinformation in real time. 
+                    When you highlight any piece of text on a webpage, Cipher instantly analyzes it 
+                    and returns a fact-check verdict — <strong>Supported</strong>, <strong>Refuted</strong>, 
+                    or <strong>Uncertain</strong> — along with confidence scores, evidence sources, 
+                    and an emotional bias (manipulation) rating.
+                </p>
+                <div class="about-features-list">
+                    <div class="about-feat">
+                        <span class="about-feat-icon">✨</span>
+                        <div>
+                            <strong>Instant Verdicts</strong>
+                            <p>Get fact-check results in seconds, right where you're reading.</p>
+                        </div>
+                    </div>
+                    <div class="about-feat">
+                        <span class="about-feat-icon">📚</span>
+                        <div>
+                            <strong>Evidence Sources</strong>
+                            <p>Every verdict comes with 2-3 credible source links for verification.</p>
+                        </div>
+                    </div>
+                    <div class="about-feat">
+                        <span class="about-feat-icon">📊</span>
+                        <div>
+                            <strong>Bias Detection</strong>
+                            <p>Emotional manipulation scoring helps identify persuasion tactics.</p>
+                        </div>
+                    </div>
+                    <div class="about-feat">
+                        <span class="about-feat-icon">🌙</span>
+                        <div>
+                            <strong>Dark Mode</strong>
+                            <p>Full light/dark theme support for comfortable reading.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODELS & TECH -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Models & Technology</h2>
+            <p class="section-sub">Cipher uses two industry-leading AI providers for fast, accurate analysis</p>
+            <div class="model-grid">
+                <div class="model-card">
+                    <div class="model-logo">⚡</div>
+                    <h3>Groq</h3>
+                    <div class="model-tag primary">Primary Provider</div>
+                    <div class="model-detail">
+                        <div class="detail-row">
+                            <span class="detail-label">Model</span>
+                            <span class="detail-value">Llama 3.3 70B Versatile</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Speed</span>
+                            <span class="detail-value">Ultra-fast inference</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Context</span>
+                            <span class="detail-value">128K tokens</span>
+                        </div>
+                    </div>
+                    <p class="model-desc">
+                        Groq's LPU hardware delivers near-instant inference speeds, making it ideal 
+                        for real-time fact-checking. The Llama 3.3 70B model provides strong reasoning 
+                        with structured JSON output for reliable verdict parsing.
+                    </p>
+                </div>
+                <div class="model-card">
+                    <div class="model-logo">💎</div>
+                    <h3>Google Gemini</h3>
+                    <div class="model-tag secondary">Alternate Provider</div>
+                    <div class="model-detail">
+                        <div class="detail-row">
+                            <span class="detail-label">Model</span>
+                            <span class="detail-value">Gemini 1.5 Flash</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Speed</span>
+                            <span class="detail-value">Fast multimodal inference</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Context</span>
+                            <span class="detail-value">1M tokens</span>
+                        </div>
+                    </div>
+                    <p class="model-desc">
+                        Google's Gemini 1.5 Flash offers excellent multimodal capabilities with 
+                        native JSON response support. It serves as a reliable fallback provider 
+                        with Google's vast knowledge base backing its responses.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">Architecture</h2>
+            <p class="section-sub">Simple, fast, and privacy-respecting</p>
+            <div class="arch-flow">
+                <div class="arch-step">
+                    <div class="arch-icon">🖱️</div>
+                    <div class="arch-label">User highlights text</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step">
+                    <div class="arch-icon">🧩</div>
+                    <div class="arch-label">Extension captures selection</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step">
+                    <div class="arch-icon">🖥️</div>
+                    <div class="arch-label">FastAPI backend processes</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step">
+                    <div class="arch-icon">🤖</div>
+                    <div class="arch-label">LLM analyzes claim</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step">
+                    <div class="arch-icon">✅</div>
+                    <div class="arch-label">Verdict displayed inline</div>
+                </div>
+            </div>
+            <div class="tech-stack">
+                <h3>Tech Stack</h3>
+                <div class="tech-pills">
+                    <span class="pill">Python</span>
+                    <span class="pill">FastAPI</span>
+                    <span class="pill">Uvicorn</span>
+                    <span class="pill">Groq SDK</span>
+                    <span class="pill">Google GenAI</span>
+                    <span class="pill">JavaScript</span>
+                    <span class="pill">Manifest V3</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon small">C</span>
+                <span class="logo-text">CIPHER</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="index.html#download">Download</a>
+            </div>
+            <p class="footer-copy">Built for truth. Powered by AI.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Initialize Theme from LocalStorage or System Preference
+        const savedTheme = localStorage.getItem('cipher_website_theme');
+        if (savedTheme) {
+            body.className = savedTheme;
+            updateToggleIcon(savedTheme);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            body.className = 'dark-theme';
+            updateToggleIcon('dark-theme');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.className;
+            const newTheme = currentTheme === 'light-theme' ? 'dark-theme' : 'light-theme';
+            
+            body.className = newTheme;
+            localStorage.setItem('cipher_website_theme', newTheme);
+            updateToggleIcon(newTheme);
+        });
+
+        function updateToggleIcon(theme) {
+            themeToggle.textContent = theme === 'light-theme' ? '🌙' : '☀️';
+        }
+    </script>
+</body>
+</html>

@@ -2,107 +2,139 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔐 Cipher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cipher</title>
     <style>
+        /* --- SHARED TOKENS --- */
         :root {
-            --border: #333;
-            --bg-cream: #FFF9E5;
-            --bg-lavender: #D4D6F9;
-            --bg-mint: #D1EFE4;
-            --bg-peach: #FFD7BE;
+            --c-font: 'Inter', -apple-system, sans-serif;
+            --c-border-w: 3px;
+            --c-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- LIGHT THEME --- */
+        .cipher-theme-light {
+            --c-bg: #FCFAF5;
+            --c-surface: #E8F5EE;
+            --c-accent: #10B981;
+            --c-primary-text: #000000;
+            --c-border: #1A2420;
+            --c-success: #10B981;
+            --c-error: #ABC4B8;
+            --c-warning: #E8F5EE;
+            --c-status-text: #000000;
+        }
+
+        /* --- DARK THEME --- */
+        .cipher-theme-dark {
+            --c-bg: #0D1110;
+            --c-surface: #1B221F;
+            --c-accent: #10FDAC;
+            --c-primary-text: #FFFFFF;
+            --c-border: #10FDAC;
+            --c-success: #10FDAC;
+            --c-error: #13DE9B;
+            --c-warning: #00D09B;
+            --c-status-text: #000000;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', -apple-system, sans-serif;
+            font-family: var(--c-font);
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            width: 420px;
-            background: var(--bg-cream);
-            padding: 15px;
-            color: #333;
+            /* FIXED WIDTH FOR DESKTOP POPUP */
+            width: 380px;
+            background: var(--c-bg);
+            color: var(--c-primary-text);
+            padding: 24px;
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
         }
 
-        .window {
-            border: 3px solid var(--border);
-            border-radius: 16px;
-            background: #fff;
-            box-shadow: 4px 4px 0 var(--border);
-            overflow: hidden;
+        /* MOBILE TOUCH DETECTION ONLY */
+        @media (pointer: coarse) {
+            body { 
+                width: 100vw; 
+                max-width: 100%; 
+                margin: 0;
+                padding: 16px;
+            }
+            .header-title { font-size: 18px; letter-spacing: 3px; }
+            .btn { padding: 18px; font-size: 16px; }
+            .tab { padding: 16px 5px; font-size: 13px; }
         }
 
         .header {
-            background: var(--bg-lavender);
-            padding: 10px 15px;
-            border-bottom: 3px solid var(--border);
+            position: relative;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            min-height: 56px;
+            border: var(--c-border-w) solid var(--c-border);
+            background: var(--c-surface);
+            padding: 0 15px;
         }
 
         .header-title {
-            font-weight: 800;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .dots {
-            display: flex;
-            gap: 5px;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            border: 1.5px solid var(--border);
-            border-radius: 50%;
-        }
-
-        .content {
-            padding: 20px;
-        }
-
-        h1 {
+            font-weight: 950;
             font-size: 20px;
-            font-weight: 900;
-            margin-bottom: 15px;
+            color: var(--c-primary-text);
+            letter-spacing: 5px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .theme-toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--c-bg);
+            border: 2px solid var(--c-border);
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-size: 16px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
         }
 
         .tabs {
             display: flex;
-            gap: 5px;
-            margin-bottom: 15px;
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         .tab {
-            padding: 8px 15px;
-            background: #fff;
-            border: 2px solid var(--border);
-            border-radius: 10px;
+            flex: 1;
+            padding: 12px 5px;
+            text-align: center;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 900;
             cursor: pointer;
-            box-shadow: 2px 2px 0 var(--border);
+            border: var(--c-border-w) solid var(--c-border);
+            color: var(--c-primary-text);
+            letter-spacing: 1px;
+            background: var(--c-surface);
             transition: all 0.1s;
         }
 
         .tab.active {
-            background: var(--bg-lavender);
-            transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0 var(--border);
+            background: var(--c-bg);
+            box-shadow: 4px 4px 0px var(--c-border);
+            transform: translate(-3px, -3px);
         }
 
         .tab-content {
             display: none;
+            min-height: 240px;
         }
 
         .tab-content.active {
@@ -111,198 +143,159 @@
 
         .input-box {
             width: 100%;
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            padding: 10px;
-            font-size: 13px;
-            margin-bottom: 15px;
-            background: #fff;
+            border: var(--c-border-w) solid var(--c-border);
+            padding: 18px;
+            font-size: 14px;
+            margin-bottom: 24px;
+            background: var(--c-bg);
+            color: var(--c-primary-text);
             resize: none;
+            line-height: 1.6;
         }
 
         .status-box {
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            padding: 15px;
+            padding: 18px;
             text-align: center;
-            font-weight: 800;
-            font-size: 16px;
-            margin-bottom: 15px;
-            box-shadow: 3px 3px 0 var(--border);
+            font-weight: 900;
+            font-size: 14px;
+            margin-bottom: 24px;
+            border: var(--c-border-w) solid var(--c-border);
+            letter-spacing: 1px;
+            background: var(--c-surface);
+            color: var(--c-primary-text);
+            text-transform: uppercase;
         }
 
-        .status-box.true { background: var(--bg-mint); }
-        .status-box.false { background: var(--bg-peach); }
-        .status-box.uncertain { background: var(--bg-lavender); }
+        .status-box.true { background: var(--c-success); color: var(--c-status-text); }
+        .status-box.false { background: var(--c-error); color: var(--c-status-text); }
+        .status-box.uncertain { background: var(--c-warning); color: var(--c-status-text); }
 
         .summary-box {
-            background: #fff;
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            padding: 12px;
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 15px;
+            background: var(--c-surface);
+            border: 2px solid var(--c-border);
+            padding: 18px;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            color: var(--c-primary-text);
         }
 
-        .meter-container {
-            margin-bottom: 15px;
-        }
+        .meter-container { margin-bottom: 24px; }
 
         .meter-label {
             display: flex;
             justify-content: space-between;
-            font-size: 11px;
-            font-weight: 700;
-            margin-bottom: 5px;
+            font-size: 12px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: var(--c-primary-text);
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .meter-track {
-            height: 12px;
-            background: #fff;
-            border: 2px solid var(--border);
-            border-radius: 10px;
+            height: 14px;
+            background: var(--c-bg);
+            border: var(--c-border-w) solid var(--c-border);
             overflow: hidden;
         }
 
-        .meter-fill {
-            height: 100%;
-            border-right: 2px solid var(--border);
+        .meter-fill { height: 100%; background: var(--c-accent); }
+
+        .btn-group { display: flex; gap: 12px; }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: var(--c-border-w) solid var(--c-border);
+            font-weight: 900;
+            font-size: 14px;
+            cursor: pointer;
+            background: var(--c-bg);
+            color: var(--c-primary-text);
+            transition: all 0.1s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        .meter-fill.high { background: #FFADAD; }
-        .meter-fill.medium { background: #FDFFB6; }
-
-        .evidence-panel {
-            max-height: 200px;
-            overflow-y: auto;
+        .btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 4px 4px 0px var(--c-border);
+            background: var(--c-surface);
         }
 
+        .info-text { font-size: 14px; line-height: 1.7; color: var(--c-primary-text); }
+        .evidence-panel { max-height: 280px; overflow-y: auto; }
         .evidence-item {
-            padding: 10px;
-            background: #fff;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            margin-bottom: 8px;
-            font-size: 12px;
+            padding: 18px;
+            background: var(--c-surface);
+            margin-bottom: 14px;
+            border: 2px solid var(--c-border);
         }
 
         .evidence-link {
             display: inline-block;
-            margin-top: 5px;
-            color: #5D5FEF;
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-        }
-
-        .btn {
-            padding: 8px 15px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            font-weight: 700;
+            margin-top: 10px;
+            color: var(--c-primary-text);
+            text-decoration: underline;
+            font-weight: 900;
             font-size: 12px;
-            cursor: pointer;
-            background: #fff;
-            box-shadow: 2px 2px 0 var(--border);
-        }
-
-        .btn:active {
-            transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0 var(--border);
-        }
-
-        .info-text {
-            font-size: 13px;
-            line-height: 1.6;
+            text-transform: uppercase;
         }
     </style>
 </head>
-<body>
+<body class="cipher-element cipher-theme-light">
     <div class="window">
         <div class="header">
-            <div class="dots">
-                <div class="dot" style="background: #FF8A8A;"></div>
-                <div class="dot" style="background: #FFD58A;"></div>
-                <div class="dot" style="background: #92E3A9;"></div>
-            </div>
-            <div class="header-title">🔐 Cipher Fact-Check</div>
-            <div style="width: 30px;"></div> <!-- Spacer -->
+            <div class="header-title">CIPHER</div>
+            <button class="theme-toggle-btn" id="themeToggle">🌙</button>
         </div>
-
-        <div class="content">
-            <h1>
-                <span id="verdictIcon">❓</span>
-                <span id="verdictText">Cipher</span>
-            </h1>
-
-            <div class="tabs">
-                <div class="tab active" data-tab="status">Status</div>
-                <div class="tab" data-tab="evidence">Evidence</div>
-                <div class="tab" data-tab="about">About</div>
-            </div>
-
-            <!-- Status Tab -->
-            <div id="status" class="tab-content active">
-                <textarea id="claimText" class="input-box" rows="2" readonly placeholder="Highlight text on a page..."></textarea>
-                
-                <div class="status-box" id="verdictBox">
-                    No claim selected
+        <div class="tabs">
+            <div class="tab active" data-tab="status">STATUS</div>
+            <div class="tab" data-tab="evidence">EVIDENCE</div>
+            <div class="tab" data-tab="about">ABOUT</div>
+        </div>
+        <div id="status" class="tab-content active">
+            <textarea id="claimText" class="input-box" rows="2" readonly placeholder="Highlight text on a page to verify..."></textarea>
+            <div class="status-box" id="verdictBox">READY FOR ANALYSIS</div>
+            <div class="summary-box" id="summaryText">Highlight any text on the web to see its truthfulness, emotional bias, and verified evidence sources.</div>
+            <div class="meter-container">
+                <div class="meter-label">
+                    <span>EMOTIONAL BIAS</span>
+                    <span id="manipulationLabel">0%</span>
                 </div>
-
-                <div style="font-size: 12px; margin-bottom: 10px; font-weight: 700;">
-                    Confidence: <span id="confidenceValue">—</span>
-                </div>
-
-                <div class="summary-box" id="summaryText">
-                    Highlight text on any website to see the fact-checked verdict here!
-                </div>
-
-                <div class="meter-container">
-                    <div class="meter-label">
-                        <span>Emotional Bias</span>
-                        <span id="manipulationLabel">0%</span>
-                    </div>
-                    <div class="meter-track">
-                        <div class="meter-fill" id="manipulationFill" style="width: 0%"></div>
-                    </div>
-                </div>
-
-                <div class="btn-group">
-                    <button class="btn" id="copyBtn">Copy</button>
-                    <button class="btn" id="clearBtn" style="background: var(--bg-peach);">Clear</button>
+                <div class="meter-track">
+                    <div class="meter-fill" id="manipulationFill" style="width: 0%;"></div>
                 </div>
             </div>
-
-            <!-- Evidence Tab -->
-            <div id="evidence" class="tab-content">
-                <div class="evidence-panel" id="evidencePanel">
-                    <div class="info-text">No evidence loaded. Highlight text on a page to see sources.</div>
-                </div>
+            <div class="btn-group">
+                <button class="btn" id="copyBtn">COPY</button>
+                <button class="btn" id="clearBtn">CLEAR</button>
             </div>
-
-            <!-- About Tab -->
-            <div id="about" class="tab-content">
-                <div class="info-text">
-                    <strong>✨ Cipher v2.0</strong><br>
-                    Official Release 🚀<br><br>
-                    Powered by:<br>
-                    🤖 <b>Groq / Gemini</b> — Real-time AI analysis<br>
-                    📚 <b>Evidence Retrieval</b> — Context-aware checking<br><br>
-                    <b>How to use:</b><br>
-                    Highlight any text on a webpage. Cipher will automatically analyze it and show a badge!
+        </div>
+        <div id="evidence" class="tab-content">
+            <div class="evidence-panel" id="evidencePanel">
+                <div class="info-text">No evidence loaded yet. Highlight text to begin.</div>
+            </div>
+        </div>
+        <div id="about" class="tab-content">
+            <div class="info-text">
+                <div style="font-weight: 950; text-align: center; margin-bottom: 15px; font-size: 20px; border-bottom: 2px solid var(--c-border); padding-bottom: 10px;">
+                    CIPHER
                 </div>
+                <strong>What it does:</strong><br>
+                Cipher is a real-time fact-checking assistant. It analyzes highlighted text to determine its truthfulness using verified research and web data.<br><br>
+                <strong>Key Features:</strong><br>
+                - Instant Verdicts (Supported, Refuted, or Uncertain)<br>
+                - Emotional Bias Detection<br>
+                - Direct Links to Evidence Sources<br>
+                - Persistent Knowledge Cache<br><br>
+                <a href="#" id="openWebsite" style="display: block; text-align: center; padding: 14px; background: var(--c-accent); color: var(--c-status-text); font-weight: 900; font-size: 13px; text-decoration: none; border: var(--c-border-w) solid var(--c-border); text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.1s;">
+                    🌐 Visit Cipher Website
+                </a>
             </div>
         </div>
     </div>
-
-    <!-- Move script to external file for CSP compliance -->
     <script src="popup.js"></script>
 </body>
 </html>
-助力
