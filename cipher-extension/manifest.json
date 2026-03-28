@@ -5,6 +5,10 @@
   "description": "A retro-themed fact-checking extension. Highlight any text to verify claims instantly with peer-reviewed research.",
   "permissions": ["activeTab", "storage", "contextMenus"],
   "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],

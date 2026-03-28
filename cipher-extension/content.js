@@ -188,29 +188,28 @@ document.addEventListener('mouseup', async () => {
   document.body.appendChild(badge);
 
   try {
-    const response = await fetch(`${BACKEND}/verify`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: selected })
+    chrome.runtime.sendMessage({ action: 'verify_claim', text: selected }, (response) => {
+      if (response && response.success) {
+        const verdict = response.verdict;
+        const newBadge = createCipherBadge(verdict.stance, verdict.source_type, verdict.cached);
+        newBadge.style.position = 'absolute';
+        newBadge.style.top = badge.style.top;
+        newBadge.style.left = badge.style.left;
+        newBadge.style.zIndex = '9999999';
+        badge.replaceWith(newBadge);
+        newBadge.addEventListener('click', () => {
+          document.querySelectorAll('.cipher-card').forEach(c => c.remove());
+          const card = createEvidenceCard(verdict);
+          document.body.appendChild(card);
+          
+          // ALSO UPDATE THE POPUP IF IT IS OPEN
+          chrome.runtime.sendMessage({ type: 'UPDATE_VERDICT', data: { ...verdict, claim: selected } });
+        });
+        setTimeout(() => { if (newBadge.parentNode) newBadge.remove(); }, 30000);
+      } else {
+        throw new Error(response ? response.error : 'Unknown error');
+      }
     });
-
-    if (response.ok) {
-      const verdict = await response.json();
-      const newBadge = createCipherBadge(verdict.stance, verdict.source_type, verdict.cached);
-      newBadge.style.position = 'absolute';
-      newBadge.style.top = badge.style.top;
-      newBadge.style.left = badge.style.left;
-      newBadge.style.zIndex = '9999999';
-      badge.replaceWith(newBadge);
-      newBadge.addEventListener('click', () => {
-        document.querySelectorAll('.cipher-card').forEach(c => c.remove());
-        const card = createEvidenceCard(verdict);
-        document.body.appendChild(card);
-      });
-      setTimeout(() => { if (newBadge.parentNode) newBadge.remove(); }, 30000);
-    } else {
-      throw new Error('Backend error');
-    }
   } catch (err) {
     console.error('[Cipher] Error:', err);
     badge.innerHTML = '<span>⚠️</span> <span>Check Failed</span>';
