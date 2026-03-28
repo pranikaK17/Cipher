@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 
-from backend.routers.verify import router as verify_router
+from routers.verify import router as verify_router
 
 # Load env from the same directory as this file
 env_path = os.path.join(os.path.dirname(__file__), ".env")
