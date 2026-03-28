@@ -1,4 +1,3 @@
-print("[BOOT] Starting Cipher API initialization...")
 import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,10 +7,8 @@ from backend.routers.verify import router as verify_router
 from backend.routers.ocr import router as ocr_router
 from backend.routers.tone import router as tone_router
 
-# Load env from the same directory as main.py (the backend folder)
 env_path = os.path.join(os.path.dirname(__file__), ".env")
 load_dotenv(dotenv_path=env_path)
-print(f"[BOOT] Loaded env from {env_path}")
 
 app = FastAPI(title="Viral Claim Radar API", version="3.0")
 
@@ -28,12 +25,9 @@ async def add_pna_header(request, call_next):
     response.headers["Access-Control-Allow-Private-Network"] = "true"
     return response
 
-# ── Routers ──────────────────────────────────────────────────
-print("[BOOT] Including routers...")
-app.include_router(verify_router)   # POST /verify
-app.include_router(ocr_router)      # POST /ocr
-app.include_router(tone_router)     # POST /tone
-print("[BOOT] Cipher API is ready to accept connections.")
+app.include_router(verify_router)
+app.include_router(ocr_router)
+app.include_router(tone_router)
 
 
 @app.get("/")

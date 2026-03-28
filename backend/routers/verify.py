@@ -1,4 +1,3 @@
-# routers/verify.py
 from fastapi import APIRouter
 from pydantic import BaseModel
 from backend.services.llm_client import chat_json
@@ -44,8 +43,7 @@ No text outside JSON."""
 
     try:
         verdict = chat_json(prompt, max_tokens=1500)
-    except Exception as e:
-        print(f"[Verify] LLM Error: {e}")
+    except Exception:
         verdict = {
             "stance": "Uncertain",
             "confidence": 0.0,

@@ -1,12 +1,6 @@
-// ============================================
-// CIPHER — FACT-CHECKING EXTENSION
-// ============================================
-
-// Cross-browser compatibility: Firefox uses `browser`, Chrome uses `chrome`
 if (typeof browser !== 'undefined' && typeof chrome === 'undefined') {
   globalThis.chrome = browser;
 } else if (typeof browser !== 'undefined') {
-  // Firefox also defines `chrome` as a partial alias — prefer `browser` for full API
   chrome.storage = chrome.storage || browser.storage;
   chrome.runtime = chrome.runtime || browser.runtime;
 }
@@ -25,10 +19,6 @@ const SOURCE_ICONS = {
   'web_search': '🌐',
   'llm': '🔍'
 };
-
-// ============================================
-// THEME MANAGEMENT
-// ============================================
 
 async function initTheme() {
   const data = await chrome.storage.local.get('cipher_theme');
@@ -49,10 +39,6 @@ function applyThemeToAll() {
     el.classList.add(`cipher-theme-${currentTheme}`);
   });
 }
-
-// ============================================
-// ELEMENT CREATION
-// ============================================
 
 function createCipherBadge(stance, sourceType, cached) {
   const badgeEl = document.createElement('div');
@@ -112,16 +98,13 @@ function createEvidenceCard(verdict) {
     </div>
   `;
 
-  // Interaction: Theme Toggle
   cardEl.querySelector('.theme-toggle-btn').addEventListener('click', (e) => {
     toggleTheme();
     e.currentTarget.textContent = currentTheme === 'light' ? '🌙' : '☀️';
   });
 
-  // Interaction: Close
   cardEl.querySelector('.cipher-close-btn').addEventListener('click', () => cardEl.remove());
 
-  // Interaction: Dragging
   const header = cardEl.querySelector('.cipher-card-header');
   let isDragging = false;
   let offsetX, offsetY;
@@ -146,7 +129,6 @@ function createEvidenceCard(verdict) {
     header.style.cursor = 'grab';
   });
 
-  // Mobile Detection
   const isMobile = window.matchMedia("(pointer: coarse)").matches;
 
   if (isMobile) {
@@ -164,10 +146,6 @@ function createEvidenceCard(verdict) {
   cardEl.style.position = 'fixed';
   return cardEl;
 }
-
-// ============================================
-// MAIN LOGIC
-// ============================================
 
 initTheme();
 
@@ -202,7 +180,6 @@ document.addEventListener('mouseup', async () => {
           const card = createEvidenceCard(verdict);
           document.body.appendChild(card);
           
-          // ALSO UPDATE THE POPUP IF IT IS OPEN
           chrome.runtime.sendMessage({ type: 'UPDATE_VERDICT', data: { ...verdict, claim: selected } });
         });
         setTimeout(() => { if (newBadge.parentNode) newBadge.remove(); }, 30000);

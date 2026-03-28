@@ -1,4 +1,3 @@
-// background.js - Cipher Background Service
 const DEFAULT_BACKEND = 'http://127.0.0.1:8000';
 
 function normalizeBackendUrl(url) {
@@ -33,8 +32,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     }
 
     if (request.action === 'verify_claim') {
-        console.log('[Background] Verifying:', request.text);
-
         getBackendUrl()
             .then((backend) => fetch(`${backend}/verify`, {
                 method: 'POST',
@@ -50,7 +47,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
             })
             .then(data => sendResponse({ success: true, verdict: data }))
             .catch(err => {
-                console.error('[Background] Error:', err);
+                console.error('Error verifying claim:', err);
                 sendResponse({ success: false, error: err.message });
             });
 

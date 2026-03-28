@@ -76,8 +76,8 @@ def chat_json(prompt: str, *, provider: str | None = None, max_tokens: int = 800
     if provider_name == "gemini":
         try:
             return _extract_json(_chat_gemini(prompt, max_tokens))
-        except Exception as e:
-            print(f"[LLM] Gemini failed ({e}), falling back to OpenAI-compatible providers")
+        except Exception:
+            pass
 
     if provider_name == "groq":
         try:
@@ -90,8 +90,8 @@ def chat_json(prompt: str, *, provider: str | None = None, max_tokens: int = 800
                     max_tokens=max_tokens,
                 )
             )
-        except Exception as e:
-            print(f"[LLM] Groq failed ({e}), falling back to OpenAI")
+        except Exception:
+            pass
 
     return _extract_json(
         _chat_openai_compatible(

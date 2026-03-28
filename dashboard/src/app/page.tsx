@@ -1,9 +1,5 @@
 "use client";
 
-// dashboard/src/app/page.tsx
-// Displays live claim verification stats from the Cipher backend.
-// Calls GET /stats every 30s for live count.
-
 import { useEffect, useState } from "react";
 
 const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000";
