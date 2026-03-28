@@ -1,5 +1,5 @@
 // background.js - Cipher Background Service
-const BACKEND = 'http://127.0.0.1:8000';
+const BACKEND = 'http://localhost:8000';
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === 'verify_claim') {
@@ -7,19 +7,20 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         
         fetch(`${BACKEND}/verify`, {
             method: 'POST',
+            mode: 'cors',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ text: request.text })
         })
         .then(response => {
-            if (!response.ok) throw new Error('Backend error');
+            if (!response.ok) throw new Error(`Backend error (${response.status})`);
             return response.json();
         })
         .then(data => sendResponse({ success: true, verdict: data }))
         .catch(err => {
-            console.error('[Background] Error:', err);
-            sendResponse({ success: false, error: err.message });
+            console.error('[Background] Fetch Error:', err);
+            sendResponse({ success: false, error: "Connection to backend failed. Ensure it's running." });
         });
 
-        return true; // Keep message channel open for async response
+        return true; 
     }
 });
