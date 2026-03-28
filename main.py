@@ -6,9 +6,10 @@ from dotenv import load_dotenv
 
 from backend.routers.verify import router as verify_router
 
-# Load env from the same directory as this file
-env_path = os.path.join(os.path.dirname(__file__), ".env")
+# Load env from the backend folder
+env_path = os.path.join(os.path.dirname(__file__), "backend", ".env")
 load_dotenv(dotenv_path=env_path)
+print(f"[BOOT] Loaded env from {env_path}")
 print(f"[BOOT] Loaded env from {env_path}")
 
 app = FastAPI(title="Viral Claim Radar API", version="3.0")
