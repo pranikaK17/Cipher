@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (request.type === 'UPDATE_VERDICT') {
       const verdict = request.data;
       
-      const iconMap = { 'Supported': '✨', 'Refuted': '💠', 'Uncertain': '☁️' };
+      const iconMap = { 'Supported': '✅', 'Refuted': '❌', 'Uncertain': '⚠️' };
       const colorMap = { 'Supported': 'true', 'Refuted': 'false', 'Uncertain': 'uncertain' };
 
       const icon = iconMap[verdict.stance] || '❓';

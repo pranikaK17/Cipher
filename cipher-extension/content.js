@@ -9,15 +9,23 @@ const BACKEND = 'http://localhost:8000';
 let currentTheme = 'light';
 
 const STANCE_MAP = {
-  'Supported': { class: 'cipher-badge-supported', icon: '✨', title: 'Verified!' },
-  'Refuted': { class: 'cipher-badge-refuted', icon: '💠', title: 'Caution' },
-  'Uncertain': { class: 'cipher-badge-uncertain', icon: '☁️', title: 'Ambiguous' }
+  'Supported': { class: 'cipher-badge-supported', icon: '✅', title: 'Supported' },
+  'Refuted': { class: 'cipher-badge-refuted', icon: '❌', title: 'Refuted' },
+  'Uncertain': { class: 'cipher-badge-uncertain', icon: '⚠️', title: 'Uncertain' }
 };
 
 const SOURCE_ICONS = {
-  'academic_papers': '📚',
-  'web_search': '🌐',
-  'llm': '🔍'
+  'web_live': '🌐',
+  'rag_cache': '⚡',
+  'llm': '🔍',
+  'none': '❓'
+};
+
+const SOURCE_NAMES = {
+  'web_live': 'Live Web Search',
+  'rag_cache': 'Identity Cache (RAG)',
+  'llm': 'AI Knowledge',
+  'none': 'Unknown'
 };
 
 async function initTheme() {
@@ -59,6 +67,9 @@ function createEvidenceCard(verdict) {
   
   const config = STANCE_MAP[verdict.stance] || STANCE_MAP['Uncertain'];
   const sourceIcon = SOURCE_ICONS[verdict.source_type] || '🔍';
+  const sourceName = SOURCE_NAMES[verdict.source_type] || 'AI Analysis';
+  
+  const cacheLabel = verdict.cached ? '<span class="cipher-cache-label">⚡ INSTANT CACHE HIT</span>' : '';
   
   // Header
   cardEl.innerHTML = `
@@ -84,8 +95,8 @@ function createEvidenceCard(verdict) {
         </div>
       </div>
 
-      <div style="font-weight: 950; margin-bottom: 12px; font-size: 13px; text-transform: uppercase;">
-        ${sourceIcon} Evidence Sources
+      <div style="font-weight: 950; margin-bottom: 12px; font-size: 13px; text-transform: uppercase; color: var(--c-accent);">
+        ${sourceIcon} ${sourceName} ${cacheLabel}
       </div>
       <div class="cipher-sources-list">
         ${verdict.sources && verdict.sources.length > 0 ? verdict.sources.map(s => `
