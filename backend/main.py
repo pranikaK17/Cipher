@@ -2,13 +2,12 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-
-from backend.routers.verify import router as verify_router
-from backend.routers.ocr import router as ocr_router
-from backend.routers.tone import router as tone_router
-
 env_path = os.path.join(os.path.dirname(__file__), ".env")
 load_dotenv(dotenv_path=env_path)
+
+from routers.verify import router as verify_router
+from routers.ocr import router as ocr_router
+from routers.tone import router as tone_router
 
 app = FastAPI(title="Viral Claim Radar API", version="3.0")
 
@@ -44,6 +43,9 @@ def health():
     return {"status": "Cipher simplified backend is live", "version": "3.0"}
 
 
+from services.cache_service import semantic_cache
+
 @app.get("/stats")
 def stats():
-    return {"total_claims_verified": 0, "cache_active": False}
+    cache_active = semantic_cache.client is not None
+    return {"total_claims_verified": 0, "cache_active": cache_active}
