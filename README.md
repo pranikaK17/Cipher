@@ -6,7 +6,7 @@
 
 ---
 
-## 🚀 What Makes Cipher Different (Your USP)
+## 🚀 What Makes Cipher Different (Our USP)
 
 | Everyone Else | Cipher |
 |---|---|
@@ -89,18 +89,11 @@ Cipher/                        ← Monorepo root
 - [x] **Professional Dashboard**: Next.js stats and live processing telemetry.
 
 ### 🔭 Phase 2: Future Scope
-- [ ] Multilingual claim detection (Support for 50+ languages).
+- [x] Multilingual claim detection (Support for 50+ languages).
 - [ ] Enterprise API for newsrooms + Slack/Discord bot.
 - [ ] Mobile Safari & Firefox ports.
 - [ ] Deep-fake video detection lab.
 
----
-
-## 📜 Documentation Index
-- [DEPLOYMENT_READY.md](./DEPLOYMENT_READY.md) — 🛰️ Step-by-step launch guide.
-- [ARCHITECTURE.md](./docs/ARCHITECTURE.md) — System design & data flow.
-- [PERFORMANCE_REPORT.md](./docs/PERFORMANCE_REPORT.md) — ⚡ Speed & accuracy benchmarks.
-- [DEMO_GUIDE.md](./docs/DEMO_GUIDE.md) — 🎥 How to record your demo.
 
 ---
 
