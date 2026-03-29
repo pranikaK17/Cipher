@@ -1,3 +1,92 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --c-font: 'Inter', -apple-system, sans-serif;
+  --c-border-w: 2px;
+  --c-shadow: 4px 4px 0px rgba(0, 0, 0, 1);
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --c-bg: #FCFAF5;
+  --c-surface: #E8F5EE;
+  --c-accent: #10B981;
+  --c-primary-text: #000000;
+  --c-border: #1A2420;
+  --c-secondary-text: #525252;
+}
+
+.dark {
+  --c-bg: #0D1110;
+  --c-surface: #1B221F;
+  --c-accent: #10FDAC;
+  --c-primary-text: #FFFFFF;
+  --c-border: #10FDAC;
+  --c-secondary-text: #A3A3A3;
+  --c-shadow: 4px 4px 0px #10FDAC;
+}
+
+@layer base {
+  body {
+    background: var(--c-bg);
+    color: var(--c-primary-text);
+    font-family: var(--c-font);
+    @apply transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .og-card {
+    background: var(--c-bg);
+    border: var(--c-border-w) solid var(--c-border);
+    @apply transition-all duration-200;
+  }
+  
+  .og-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--c-shadow);
+  }
+
+  .og-btn {
+    @apply inline-flex items-center justify-center px-8 py-4 border-[var(--c-border-w)] border-[var(--c-border)] font-black uppercase tracking-widest text-sm transition-all;
+  }
+
+  .og-btn-primary {
+    background: var(--c-accent);
+    color: #000;
+  }
+
+  .og-btn-primary:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--c-shadow);
+  }
+
+  .og-btn-secondary {
+    background: var(--c-bg);
+    color: var(--c-primary-text);
+  }
+
+  .og-btn-secondary:hover {
+    background: var(--c-surface);
+    transform: translate(-3px, -3px);
+    box-shadow: var(--c-shadow);
+  }
+}
+
+.hero-title-og {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 950;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.logo-box {
+  width: 40px;
+  height: 40px;
+  background: var(--c-accent);
+  color: #000;
+  font-weight: 950;
+  border: var(--c-border-w) solid var(--c-border);
+  @apply flex items-center justify-center text-xl;
+}

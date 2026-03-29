@@ -58,19 +58,20 @@ cipher/                        ← monorepo root
 │       ├── icon48.png
 │       └── icon128.png
 │
-├── dashboard/                 ← Next.js analytics dashboard (optional)
+├── dashboard/                 ← Next.js Professional Frontend (Vercel)
 │   ├── src/
 │   │   ├── app/
-│   │   │   ├── page.tsx       ← main dashboard (claims chart, cache stats)
+│   │   │   ├── page.tsx       ← GSAP-powered Landing Page
+│   │   │   ├── dashboard/
+│   │   │   │   └── page.tsx   ← Live System Stats & Telemetry
 │   │   │   └── layout.tsx
 │   │   └── components/
-│   │       ├── ClaimsChart.tsx
-│   │       ├── StanceBreakdown.tsx
-│   │       └── RecentVerifications.tsx
+│   │       ├── LandingPage.tsx ← Professional GSAP animations
+│   │       └── Navbar.tsx      ← Glassmorphic navigation
 │   ├── package.json
 │   ├── next.config.js
 │   ├── tailwind.config.js
-│   └── .env.local.example
+│   └── .env.local
 │
 ├── .gitignore                 ← root: ignores .env, node_modules, __pycache__
 └── README.md                  ← this file
@@ -94,16 +95,64 @@ User Action (3 entry points)
                 │  POST /ocr     (base64 image)
                 ▼
         FastAPI Backend (Railway)
-                │
-                ├── /ocr  →  OCR Service (Tesseract / GPT-4o Vision)
-                │             └── extracted text  ──────────────────┐
-                │                                                    │
-                ├── LLM (OpenAI or Anthropic) → Verdict JSON (stance, confidence, manipulation)
-                │
-                ├── Qdrant Semantic Cache  ←→  check before, store after
-                │
-                └── Response JSON  →  Extension badge + Evidence Card
-```
+# 🛰️ Cipher — Viral Claim Radar
+### Professional Fact-Checking Copilot for Social Media
+
+**Cipher** is a professional-grade fact-checking tool designed to combat social media misinformation in real-time. It uses a **Hybrid Dynamic Radar** architecture, combining the power of **Groq/Gemini LLMs**, **Tavily AI (Live Search)**, and **Qdrant (Semantic Cache)** to provide instant, evidence-backed verifications for any text or image claim.
+
+---
+
+## 🚀 Key Features
+
+- **Dynamic Hybrid Radar**: Real-time web search combined with semantic caching for high-speed, up-to-date fact checking.
+- **Professional Retro UI**: Original design aesthetic (sharp borders, neon green accents) built on **Next.js 14** for high performance.
+- **Browser Overlay**: Instantly fact-check claims on Twitter, Instagram, or news sites by simply highlighting text.
+- **OCR Screenshot Scan**: Extract and verify claims directly from screenshots or social media posts using multimodal AI.
+- **Detailed Analytics**: Comprehensive dashboard showing claim history, confidence scores, and source credibility.
+
+---
+
+## 🏗️ Architecture (Model Explanation)
+
+Cipher uses a **Retrieval-Augmented Generation (RAG)** pipeline optimized for the live web:
+1. **Semantic Cache (RAG First)**: Searches **Qdrant Cloud** for a similar claim. If found, returns the verdict in **under 100ms**.
+2. **Web Search (Dynamic Fallback)**: If no cache match exists, it performs a live search using **Tavily AI**.
+3. **Multimodal Analysis**: Claims are analyzed by **Gemini 1.5 Flash** or **Groq (Llama-3.3-70B)** to provide a stance (Supported, Refuted, or Uncertain).
+
+---
+
+## 🛠️ Setup & Deployment
+
+1. **Backend**:
+   - `cd backend && python -m venv .venv && source .venv/bin/activate`
+   - `pip install -r requirements.txt`
+   - Add your keys (`TAVILY`, `GROQ`, `GEMINI`, `QDRANT`) to `backend/.env`.
+   - `uvicorn main:app --reload`
+
+2. **Dashboard**:
+   - `cd dashboard && npm install`
+   - `npm run dev`
+
+3. **Extension**:
+   - Change `BACKEND` URL in `content.js`.
+   - Load `cipher-extension/` into Chrome (Developer Mode).
+
+---
+
+## 🛰️ Tech Stack
+- **Frontend**: Next.js 14, Tailwind CSS, Lucide Icons, GSAP
+- **Backend**: FastAPI, Gunicorn, Uvicorn
+- **AI/LLM**: Groq (Llama-3.3-70B), Gemini 1.5 Flash
+- **Search**: Tavily AI (Hgh-depth fact search)
+- **Database**: Qdrant Cloud (Cloud-native vector database)
+
+---
+
+## 📜 Documentation
+- [DEPLOYMENT_READY.md](./DEPLOYMENT_READY.md) — Step-by-step launch guide. 🛰️
+- [ARCHITECTURE.md](./docs/ARCHITECTURE.md) — System design and RAG pipeline.
+- [MODEL_EXPLANATION.md](./docs/MODEL_EXPLANATION.md) — How the radar thinks.
+- [DEMO_GUIDE.md](./docs/DEMO_GUIDE.md) — How to record a winning demo video.
 
 ---
 
@@ -112,6 +161,7 @@ User Action (3 entry points)
 ### ✅ Core (Shipped)
 - Text highlight → fact-check badge (✅ / ❌ / ⚠️)
 - Evidence card with a one-sentence summary + confidence
+- **Professional Landing Page**: Integrated Next.js + GSAP animations (+ Interactive Hero)
 - Manipulation meter (emotional language score)
 - Qdrant semantic cache (same claim, different wording = ⚡ cached)
 - OpenAI / Anthropic fact-checking (configurable)
