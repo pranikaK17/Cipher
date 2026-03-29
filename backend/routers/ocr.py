@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from PIL import Image
 import pytesseract
 
-from backend.services.llm_client import chat_json
+from services.llm_client import chat_json
 
 router = APIRouter()
 
