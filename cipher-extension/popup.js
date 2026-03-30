@@ -82,12 +82,63 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  // Scan Screen
+  const scanBtn = document.getElementById('scanBtn');
+  if (scanBtn) {
+    scanBtn.addEventListener('click', () => {
+        const originalText = scanBtn.innerText;
+        scanBtn.innerText = 'SCANNING...';
+        scanBtn.disabled = true;
+
+        chrome.runtime.sendMessage({ action: 'CAPTURE_VISIBLE_TAB' }, (response) => {
+            if (response && response.success) {
+                chrome.runtime.sendMessage({ action: 'verify_ocr', image: response.image }, (ocrResp) => {
+                    scanBtn.innerText = originalText;
+                    scanBtn.disabled = false;
+                    
+                    if (ocrResp && ocrResp.success && ocrResp.result.verdicts && ocrResp.result.verdicts.length > 0) {
+                        const results = ocrResp.result;
+                        // Use the status of the first one for the main badge
+                        const mainVerdict = results.verdicts[0];
+                        if (results.authenticity) {
+                            mainVerdict.authenticity = results.authenticity;
+                        }
+                        
+                        // Pass all verdicts to the UI if possible
+                        // For now we'll put all of them into the evidence summary
+                        if (results.verdicts.length > 1) {
+                            mainVerdict.summary = `[${results.verdicts.length} CLAIMS DETECTED]\n\n` + 
+                                results.verdicts.map(v => `• ${v.claim}: ${v.stance}`).join('\n') + 
+                                '\n\n' + mainVerdict.summary;
+                        }
+                        
+                        chrome.runtime.sendMessage({ type: 'UPDATE_VERDICT', data: mainVerdict });
+                        
+                        // Switch to evidence tab automatically
+                        tabs.forEach(t => t.classList.remove('active'));
+                        tabContents.forEach(c => c.classList.remove('active'));
+                        const evTab = document.querySelector('[data-tab="evidence"]');
+                        if (evTab) evTab.classList.add('active');
+                        document.getElementById('evidence').classList.add('active');
+                    } else {
+                        verdictBox.textContent = '⚠️ NO CLAIMS FOUND';
+                        summaryText.textContent = 'Could not find any clear factual claims in this screenshot.';
+                    }
+                });
+            } else {
+                scanBtn.innerText = 'ERROR';
+                setTimeout(() => { scanBtn.innerText = originalText; scanBtn.disabled = false; }, 2000);
+            }
+        });
+    });
+  }
+
   // Open Website
   const websiteBtn = document.getElementById('openWebsite');
   if (websiteBtn) {
     websiteBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      chrome.tabs.create({ url: 'http://127.0.0.1:5500/index.html' });
+      chrome.tabs.create({ url: 'http://localhost:3000' });
     });
   }
 
@@ -106,6 +157,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       verdictBox.className = 'status-box ' + colorMap[verdict.stance];
 
       summaryText.textContent = verdict.summary || 'No summary available.';
+      if (verdict.authenticity) {
+          const authHtml = `
+            <div style="background: ${verdict.authenticity.is_authentic ? 'var(--c-success)' : 'var(--c-error)'}; color: var(--c-status-text); padding: 5px; font-weight: 900; font-size: 10px; margin-bottom: 10px; border: 2px solid var(--c-border);">
+              AI ANALYSIS: ${verdict.authenticity.is_authentic ? 'AUTHENTIC' : 'AI GENERATED'} (${Math.round(verdict.authenticity.score * 100)}%)
+            </div>
+          `;
+          summaryText.innerHTML = authHtml + summaryText.innerHTML;
+      }
 
       const manipScore = verdict.manipulation_score || 0;
       manipulationFill.style.width = (manipScore * 100) + '%';

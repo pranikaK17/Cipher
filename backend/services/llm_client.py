@@ -62,6 +62,46 @@ def _chat_gemini(prompt: str, max_tokens: int) -> str:
     return str(parts[0].get("text", "")).strip()
 
 
+def _chat_gemini_vision(prompt: str, image_b64: str, max_tokens: int) -> str:
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is not configured")
+
+    model = "gemini-1.5-flash" # Use flash for speed
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    params = {"key": api_key}
+    
+    payload = {
+        "contents": [{
+            "parts": [
+                {"text": prompt},
+                {"inline_data": {"mime_type": "image/png", "data": image_b64}}
+            ]
+        }],
+        "generationConfig": {
+            "temperature": 0.4,
+            "maxOutputTokens": max_tokens,
+            "responseMimeType": "application/json",
+        },
+    }
+    resp = requests.post(url, params=params, json=payload, timeout=50)
+    resp.raise_for_status()
+    data = resp.json()
+    parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+    if not parts:
+        raise RuntimeError("Gemini Vision returned empty content")
+    return str(parts[0].get("text", "")).strip()
+
+
+def vision_chat_json(prompt: str, image_b64: str, max_tokens: int = 1500) -> dict[str, Any]:
+    """Analyze image with Gemini Vision and return JSON."""
+    try:
+        return _extract_json(_chat_gemini_vision(prompt, image_b64, max_tokens))
+    except Exception as e:
+        print(f"[Vision] Error: {e}")
+        return {}
+
+
 def chat_json(prompt: str, *, provider: str | None = None, max_tokens: int = 800) -> dict[str, Any]:
     """Return a JSON object response using configured provider.
 

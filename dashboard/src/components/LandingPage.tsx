@@ -23,8 +23,8 @@ export const LandingPage = () => {
         </p>
         
         <div className="flex flex-wrap justify-center gap-6">
-          <a href="#download" className="og-btn og-btn-primary text-lg px-10 py-5">
-            Download Cipher
+          <a href="/cipher-extension.zip" download className="og-btn og-btn-primary text-lg px-10 py-5">
+            Download Extension Zip
           </a>
           <a href="/dashboard" className="og-btn og-btn-secondary text-lg px-10 py-5">
             System Stats →
@@ -70,7 +70,7 @@ export const LandingPage = () => {
                 <h3 className="text-2xl font-black uppercase mb-6 tracking-tighter">{b.name}</h3>
                 <div className="space-y-4">
                   {[
-                    "Download the ZIP package",
+                    <a href="/cipher-extension.zip" download className="text-blue-500 underline">Download the ZIP package</a>,
                     `Open ${b.url}`,
                     "Enable Developer Mode",
                     "Click 'Load Unpacked'"

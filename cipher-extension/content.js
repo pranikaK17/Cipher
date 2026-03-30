@@ -9,23 +9,15 @@ const BACKEND = 'http://localhost:8000';
 let currentTheme = 'light';
 
 const STANCE_MAP = {
-  'Supported': { class: 'cipher-badge-supported', icon: '✅', title: 'Supported' },
-  'Refuted': { class: 'cipher-badge-refuted', icon: '❌', title: 'Refuted' },
-  'Uncertain': { class: 'cipher-badge-uncertain', icon: '⚠️', title: 'Uncertain' }
+  'Supported': { class: 'cipher-badge-supported', icon: '✨', title: 'Verified!' },
+  'Refuted': { class: 'cipher-badge-refuted', icon: '💠', title: 'Caution' },
+  'Uncertain': { class: 'cipher-badge-uncertain', icon: '☁️', title: 'Ambiguous' }
 };
 
 const SOURCE_ICONS = {
-  'web_live': '🌐',
-  'rag_cache': '⚡',
-  'llm': '🔍',
-  'none': '❓'
-};
-
-const SOURCE_NAMES = {
-  'web_live': 'Live Web Search',
-  'rag_cache': 'Identity Cache (RAG)',
-  'llm': 'AI Knowledge',
-  'none': 'Unknown'
+  'academic_papers': '📚',
+  'web_search': '🌐',
+  'llm': '🔍'
 };
 
 async function initTheme() {
@@ -67,9 +59,6 @@ function createEvidenceCard(verdict) {
   
   const config = STANCE_MAP[verdict.stance] || STANCE_MAP['Uncertain'];
   const sourceIcon = SOURCE_ICONS[verdict.source_type] || '🔍';
-  const sourceName = SOURCE_NAMES[verdict.source_type] || 'AI Analysis';
-  
-  const cacheLabel = verdict.cached ? '<span class="cipher-cache-label">⚡ INSTANT CACHE HIT</span>' : '';
   
   // Header
   cardEl.innerHTML = `
@@ -81,6 +70,15 @@ function createEvidenceCard(verdict) {
       </div>
     </div>
     <div class="cipher-card-content">
+      ${verdict.authenticity ? `
+      <div class="cipher-verdict-box ${verdict.authenticity.is_authentic ? 'cipher-badge-supported' : 'cipher-badge-refuted'}" style="margin-bottom: 12px; font-size: 11px;">
+        IMAGE AUTHENTICITY: ${verdict.authenticity.is_authentic ? 'AUTHENTIC' : 'AI GENERATED / MANIPULATED'} (${Math.round(verdict.authenticity.score * 100)}%)
+      </div>
+      <div style="font-size: 12px; padding: 10px; background: rgba(0,0,0,0.05); margin-bottom: 20px; border-left: 4px solid var(--c-accent);">
+        ${verdict.authenticity.analysis}
+      </div>
+      ` : ''}
+
       <div class="cipher-verdict-box ${config.class}">
         ${verdict.stance.toUpperCase()} · ${Math.round(verdict.confidence * 100)}% CONFIDENCE
       </div>
@@ -95,8 +93,8 @@ function createEvidenceCard(verdict) {
         </div>
       </div>
 
-      <div style="font-weight: 950; margin-bottom: 12px; font-size: 13px; text-transform: uppercase; color: var(--c-accent);">
-        ${sourceIcon} ${sourceName} ${cacheLabel}
+      <div style="font-weight: 950; margin-bottom: 12px; font-size: 13px; text-transform: uppercase;">
+        ${sourceIcon} Evidence Sources
       </div>
       <div class="cipher-sources-list">
         ${verdict.sources && verdict.sources.length > 0 ? verdict.sources.map(s => `
@@ -203,4 +201,53 @@ document.addEventListener('mouseup', async () => {
     badge.innerHTML = `<span>⚠️</span> <span>${err.message || 'Check Failed'}</span>`;
     setTimeout(() => { if (badge.parentNode) badge.remove(); }, 8000);
   }
+});
+
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+    if (request.action === 'VERIFY_IMAGE_URL') {
+        const url = request.url;
+        const badge = createCipherBadge('Uncertain', 'llm', false);
+        badge.innerHTML = '<span>🔍</span> <span>Analyzing Image...</span>';
+        badge.style.position = 'fixed';
+        badge.style.top = '20px';
+        badge.style.left = '20px';
+        badge.style.zIndex = '10000001';
+        document.body.appendChild(badge);
+
+        // Fetch image as blob then b64
+        fetch(url)
+            .then(r => r.blob())
+            .then(blob => {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const base64 = reader.result.split(',')[1];
+                    chrome.runtime.sendMessage({ action: 'verify_ocr', image: base64 }, (resp) => {
+                         if (resp && resp.success && resp.result.verdicts && resp.result.verdicts.length > 0) {
+                              const v = resp.result.verdicts[0];
+                              if (resp.result.authenticity) {
+                                  v.authenticity = resp.result.authenticity;
+                              }
+                              const newBadge = createCipherBadge(v.stance, v.source_type, v.cached);
+                              newBadge.style.position = 'fixed';
+                              newBadge.style.top = '20px';
+                              newBadge.style.left = '20px';
+                              newBadge.style.zIndex = '10000001';
+                              badge.replaceWith(newBadge);
+                              newBadge.addEventListener('click', () => {
+                                  document.querySelectorAll('.cipher-card').forEach(c => c.remove());
+                                  document.body.appendChild(createEvidenceCard(v));
+                              });
+                         } else {
+                              badge.innerHTML = '<span>⚠️</span> <span>No claims found in image.</span>';
+                              setTimeout(() => badge.remove(), 5000);
+                         }
+                    });
+                };
+                reader.readAsDataURL(blob);
+            })
+            .catch(err => {
+                badge.innerHTML = '<span>⚠️</span> <span>Could not load image.</span>';
+                setTimeout(() => badge.remove(), 5000);
+            });
+    }
 });

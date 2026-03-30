@@ -2,12 +2,13 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-env_path = os.path.join(os.path.dirname(__file__), ".env")
-load_dotenv(dotenv_path=env_path)
 
 from routers.verify import router as verify_router
 from routers.ocr import router as ocr_router
 from routers.tone import router as tone_router
+
+env_path = os.path.join(os.path.dirname(__file__), ".env")
+load_dotenv(dotenv_path=env_path)
 
 app = FastAPI(title="Viral Claim Radar API", version="3.0")
 
@@ -46,6 +47,21 @@ def health():
 from services.cache_service import semantic_cache
 
 @app.get("/stats")
-def stats():
-    cache_active = semantic_cache.client is not None
-    return {"total_claims_verified": 0, "cache_active": cache_active}
+async def stats():
+    count = 0
+    cache_active = False
+    try:
+        if semantic_cache.client:
+            # Check if collection exists and get count
+            res = semantic_cache.client.get_collection(semantic_cache.collection_name)
+            count = res.points_count
+            cache_active = True
+    except Exception as e:
+        print(f"[Stats] Error fetching Qdrant stats: {e}")
+        cache_active = False
+
+    return {
+        "total_claims_verified": count,
+        "cache_active": cache_active,
+        "system_status": "PROD" if cache_active else "LOCAL_ONLY"
+    }

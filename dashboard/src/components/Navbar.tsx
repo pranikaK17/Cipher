@@ -41,9 +41,9 @@ export const Navbar = () => {
             >
               {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
             </button>
-            <Link href="#download" className="og-btn og-btn-primary !px-5 !py-2 !text-[10px] hidden sm:flex">
-              Get Extension
-            </Link>
+            <a href="/cipher-extension.zip" download className="og-btn og-btn-primary !px-5 !py-2 !text-[10px] hidden sm:flex">
+              Download Zip
+            </a>
           </div>
         </div>
       </div>

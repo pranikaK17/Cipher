@@ -4,6 +4,16 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct, VectorParams, Distance
 import uuid
 import requests
+from dotenv import load_dotenv
+
+# Load env variables relative to this file's location (backend/services/cache_service.py)
+# .env is in backend/.env
+env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "backend", ".env")
+# Fallback for if we are already in backend but structure is different
+if not os.path.exists(env_path):
+    env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
+
+load_dotenv(env_path)
 
 class SemanticCache:
     def __init__(self):
@@ -62,11 +72,15 @@ class SemanticCache:
                 query_vector=vector,
                 limit=1
             )
-            if results and results[0].score > 0.95: # Very high threshold for exact-ish matches
-                print(f"[Cache] HIT for: {claim[:30]}...")
-                return results[0].payload
-        except Exception:
-            pass
+            if results:
+                point = results[0]
+                score = point.score
+                print(f"[Cache] Best match score: {score:.4f} for: {claim[:30]}...")
+                if score > 0.82: # Slightly more lenient for semantic matches
+                    print(f"[Cache] HIT!")
+                    return point.payload
+        except Exception as e:
+            print(f"[Cache] Search Error: {e}")
         return None
 
     def set(self, claim: str, verdict: Dict[str, Any]):
